@@ -12,7 +12,7 @@
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:title" content="Kaif Khalifa - Software Engineer & Developer">
   <meta property="og:description" content="Portfolio website of Kaif Khalifa - Software Engineer and Developer based in Boston">
-  <meta property="og:image" content="img/hero.jpeg">
+  <meta property="og:image" content="https://kaifkhalifa.com/img/hero.jpeg">
   <meta property="og:url" content="https://kaifkhalifa.com">
   
   <!-- Favicons -->
@@ -140,7 +140,7 @@
             <div class="col-md-12">
               <div class="hero-project-card">
                 <div class="project-img">
-                  <img src="img/screenshotQuranapp.png" class="img-fluid" alt="Noble Quran App">
+                  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/a2/f7/93a2f7b0-3662-a201-98ff-3582af9b1d1d/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2025-11-18_at_18.45.13.png/320x480bb.jpg" class="img-fluid" alt="Noble Quran App">
                 </div>
                 <div class="project-info">
                   <h4>Noble Quran App</h4>
@@ -411,7 +411,6 @@
               <img src="img/msaibt.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/msaibt.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -420,7 +419,6 @@
               <img src="img/hackathon.JPG" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/hackathon.JPG"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -429,7 +427,6 @@
               <img src="img/Boston4.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/Boston4.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -438,7 +435,6 @@
               <img src="img/nightout.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/nightout.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -447,7 +443,6 @@
               <img src="img/suits.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/suits.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -456,7 +451,6 @@
               <img src="img/cs1.JPG" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/cs1.JPG"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -465,7 +459,6 @@
               <img src="img/msa1.JPG" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/msa1.JPG"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -474,7 +467,6 @@
               <img src="img/Boston3.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/Boston3.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -483,7 +475,6 @@
               <img src="img/cs4.JPG" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/cs4.JPG"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -492,7 +483,6 @@
               <img src="img/cs2.JPG" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/cs2.JPG"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -501,7 +491,6 @@
               <img src="img/Boston1.jpeg" class="img-fluid" alt="">
               <div class="portfolio-links">
                 <a href="img/Boston1.jpeg"></a>
-                <a href="portfolio-details.html"></a>
               </div>
             </div>
           </div>
@@ -600,7 +589,7 @@
           </div>
 
           <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
+            <form id="contactForm" class="php-email-form">
               <div class="row">
                 <div class="form-group col-md-6">
                   <label for="name">Your Name</label>
@@ -656,7 +645,16 @@
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="vendor/glightbox/js/glightbox.min.js"></script>
   <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="vendor/php-email-form/validate.js"></script>
+  <script>
+    // GitHub Pages can't run PHP, so the form opens the visitor's email app instead.
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var body = f.message.value + '\n\n- ' + f.name.value + ' (' + f.email.value + ')';
+      window.location.href = 'mailto:ikaifkhalifa@gmail.com?subject=' +
+        encodeURIComponent(f.subject.value) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
   <script src="vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="vendor/swiper/swiper-bundle.min.js"></script>
   <script src="vendor/typed.js/typed.min.js"></script>
